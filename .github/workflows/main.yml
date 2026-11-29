@@ -8,9 +8,10 @@ branches: [ main ]
 jobs:
 build:
 runs-on: ubuntu-latest
+
 steps:
-- name: Checkout
-uses: actions/checkout@v4
+  - name: Checkout
+    uses: actions/checkout@v4
 
   - name: Setup Java
     uses: actions/setup-java@v4
@@ -23,11 +24,16 @@ uses: actions/checkout@v4
     with:
       gradle-version: '8.13'
 
+  - name: Extract Project
+    run: |
+      unzip -q Kurumi_Sensi_Cloud_Build_0.6.zip -d extracted
+
   - name: Build APK
-    run: gradle --no-daemon assembleDebug
+    run: |
+      gradle --no-daemon -p extracted/KurumiSensiAndroid06 assembleDebug
 
   - name: Upload APK
     uses: actions/upload-artifact@v4
     with:
       name: Kurumi-Sensi-APK
-      path: app/build/outputs/apk/debug/app-debug.apk
+      path: extracted/KurumiSensiAndroid06/app/build/outputs/apk/debug/*.apk
